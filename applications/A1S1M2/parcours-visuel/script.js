@@ -137,4 +137,5 @@
   $('close-lsf').addEventListener('click',()=>$('lsf-dialog').close());$('lsf-dialog').addEventListener('close',()=>{$('lsf-video').pause();$('lsf-video').removeAttribute('src');$('lsf-video').load();});
   fetch('lsf.json').then(r=>{if(!r.ok)throw Error('LSF absente');return r.json();}).then(async data=>{if(!data||typeof data!=='object')return;lsf=data;await Promise.all(Object.keys(lsf).map(async key=>{if(!validClip(lsf[key]))return;try{if(!(await fetch(lsf[key].src,{method:'HEAD'})).ok)lsf[key].validee=false;}catch{lsf[key].validee=false;}}));refreshLSF();if(['observer','trier','tableau'].every(k=>validClip(lsf[k])))document.querySelector('.lsf-notice').hidden=true;}).catch(refreshLSF);
   setMode(12);
+window.CmaMemory?.register('visual-stats',{get:()=>({mode,series,categories,assigned,selected,exampleTarget,goodRows,wrongRows,totalGood,mostGood}),set(s){mode=s.mode;series=s.series;categories=s.categories;assigned=s.assigned;selected=s.selected;exampleTarget=s.exampleTarget;goodRows=s.goodRows;wrongRows=s.wrongRows;totalGood=s.totalGood;mostGood=s.mostGood;renderLegend();renderSort();renderTable();}});
 })();

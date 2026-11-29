@@ -132,4 +132,5 @@
     const notice = document.querySelector('.lsf-notice');
     if (['intro','choix','equipement'].every(key => validClip(lsf[key]))) notice.hidden = true;
   }).catch(() => { refreshLSF(); });
+window.CmaMemory?.register('visual-safety',{get:()=>({currentView,question,locked,demoStep}),set(s){currentView=s.currentView;question=s.question;locked=s.locked;demoStep=s.demoStep;showView(currentView);renderQuestion();locked=s.locked;renderDemo();}});
 })();
